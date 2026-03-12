@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Chat Listener</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>&#9749; Coffee Chat Listener</h1>
+            <p class="subtitle">Real-time conversation analysis for your coffee chats</p>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="btn-listen" class="btn btn-primary" onclick="toggleListening()">
+                <span class="dot"></span> Start Listening
+            </button>
+            <button class="btn btn-secondary" onclick="analyzeAll()">Analyze Conversation</button>
+            <button class="btn btn-danger" onclick="clearSession()">Clear</button>
+            <span id="status" class="status-text">Ready</span>
+        </div>
+
+        <!-- Live transcript -->
+        <div class="panel">
+            <h2>Live Transcript</h2>
+            <div id="interim" class="interim-text"></div>
+            <div id="transcript" class="transcript-area">
+                <p class="placeholder">Press "Start Listening" to begin capturing your conversation...</p>
+            </div>
+        </div>
+
+        <!-- Analysis panels -->
+        <div class="analysis-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Topics</h2>
+                    <button class="btn btn-small" onclick="analyze('topics')">Refresh</button>
+                </div>
+                <div id="topics-content" class="panel-content">
+                    <p class="placeholder">Topics will appear after analysis</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Suggested Responses</h2>
+                    <button class="btn btn-small" onclick="analyze('responses')">Refresh</button>
+                </div>
+                <div id="responses-content" class="panel-content">
+                    <p class="placeholder">Response suggestions will appear after analysis</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Summary</h2>
+                    <button class="btn btn-small" onclick="analyze('summary')">Refresh</button>
+                </div>
+                <div id="summary-content" class="panel-content">
+                    <p class="placeholder">Summary will appear after analysis</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Action Items</h2>
+                    <button class="btn btn-small" onclick="analyze('action_items')">Refresh</button>
+                </div>
+                <div id="action_items-content" class="panel-content">
+                    <p class="placeholder">Action items will appear after analysis</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Insights</h2>
+                    <button class="btn btn-small" onclick="analyze('insights')">Refresh</button>
+                </div>
+                <div id="insights-content" class="panel-content">
+                    <p class="placeholder">Conversation insights will appear after analysis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
